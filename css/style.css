@@ -1,0 +1,678 @@
+ /* מסתיר גלילה כפולה */
+ #hide_scrollbar::-webkit-scrollbar{
+  display: none;
+ }
+header {
+    display: flex; /* מפעיל סידור גמיש על כל תוכן ההאדר */
+    align-items: center; /* מיישר את הלוגו ואת התפריט למרכז אנכית */
+    padding: 10px 20px;
+    background-color: #EBE0D2; /* רקע משותף */
+    position: sticky;
+    top: 0px;
+    flex-wrap: wrap;
+}
+header a{
+    color: #81B389;
+    size: 5px;
+}
+
+/* עיצוב הלוגו בתוך ההאדר */
+#header-logo {
+    height:70px; /* קובע גובה קבוע ללוגו (שנה לפי הצורך) */
+    width: auto;
+    margin-right: 500px; /* רווח בין הלוגו לתפריט */
+}
+
+/* מוודא שה-iframe שמכיל את התוכן הראשי תופס את השטח הרצוי */
+#myContentFrame {
+    width: 100%;
+    min-height: 800px; /* גובה מינימלי לתוכן */
+    border: none;
+    
+    position: static;
+    top: 10vh;
+    
+}
+main{
+background-color: rgba(203, 185, 165, 0.3);
+}
+/* 2. הגדרות לתפריט הראשי (#dropdown-menu)  */
+#dropdown-menu {
+    font-size: 3vh;
+    display: flex; /* מסדר את הילדים (dropdown-item) בשורה אחת */
+    justify-content: flex-start; 
+    flex-wrap: wrap;
+    align-items: center; 
+    padding: 0; /* נותן להאדר לשלוט ברווחים */
+    height: 40px; /* גובה קבוע לשורת התפריט */
+}
+h1{
+  color:#81B389;
+     text-align: center; 
+     font-size: 4vw;
+}
+/* h1{
+    color:#81B389;
+     text-align: center;  
+     font-size: 5vw;
+} */
+h2{
+   color:#81B389;
+     text-align: center; 
+     font-size: x-large; 
+}
+h3{
+    color:#81B389;
+   text-align : center;  
+}
+/* 3. הגדרות לפריט ראשי (.dropdown-item)  */
+.dropdown-item {
+    /* text-decoration-line: underline;*/
+    position: relative; /* **חובה!** זה הופך את הדיב לבסיס המיקום של התפריט הנפתח (absolute) */
+    display: flex; 
+    align-items: center;
+    margin-right: 30px; 
+    padding: 0 10px; 
+    height: 100%; 
+     color: #81B389; 
+    text-decoration: none;
+    font-weight: bold;
+    /* width: 10vw; */
+}
+
+/* עיצוב קישורי התפריט הראשי */
+.dropdown-item > a {
+    color: #81B389; 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 4. הגדרות לתפריט הנפתח (.dropdown-content)  */
+.dropdown-content { 
+    display: none; /* ** הסתרה ראשונית ** */
+    /* מיקום ועיצוב */
+    position: absolute; 
+    top: 100%; /* ממקם את התפריט מתחת לשורה הראשית */
+    left: 0;
+    min-width: 160px;
+    background-color: #EBE0D2;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); 
+    z-index: 100; /* מוודא שהוא מעל כל תוכן אחר */
+    padding: 10px 0; 
+}
+/* 5. הצגת התוכן בריחוף (Hover) */
+.dropdown-item:hover .dropdown-content {
+    display: block; /* ** הופך את התפריט הנפתח לגלוי ** */
+    
+}
+/* 6. עיצוב הקישורים בתוך התפריט הנפתח   */
+
+/* הדיבים הפנימיים בתוך התפריט הנפתח */
+.dropdown-content div {
+    padding: 5px 16px; 
+}
+
+/* הקישורים הפנימיים */
+.dropdown-content a {
+    color: #81B389; 
+    text-decoration: none;
+    display: block; /* גורם לקישור למלא את השורה */
+}
+
+.dropdown-content a:hover {
+    background-color: #81B389; /* שינוי צבע ברקע בריחוף */
+    color: #EBE0D2;
+}
+footer {
+    background-color:#EBE0D2 ; 
+    color: #81B389; 
+    padding: 15px 0; 
+    /* מוסיף ריפוד אנכי למעלה ולמטה */
+    text-align: center; /* ממקם את הטקסט במרכז */
+    width: 100%; /* מוודא שהפוטר תופס את כל רוחב הדף */
+}
+
+/* אם אתה רוצה לעצב את הפסקה (p) בתוך הפוטר באופן ספציפי: */
+footer p {
+    margin: 0 0 8px 0; 
+    font-size: 1.2em;
+}
+footer a{
+      color: #81B389; 
+}
+
+    .contact-title {
+    font-weight: normal; 
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+    .contact-details {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+.products{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 3 מוצרים בשורה */
+    gap: 20px;
+    padding: 20px;
+}
+
+ .prod{
+     text-align: center;
+ }
+ .prod img{
+    width: 270px;
+    height: 270px;
+    border-radius: 10px; /* לא חובה */
+    border-radius: 50px;
+ }
+ .prod :hover{
+   /* opacity: 0.7; */
+   filter: brightness(80%);
+ }
+ .prod a{
+    color: #81B389;
+    text-decoration: none;
+ }
+ .category{
+    margin-top: 10vh;
+    margin-left: 10vw; 
+    background-color: beige;}
+.categoryTitle{
+   width:20vw;
+   height: 20vh; 
+   background-repeat: no-repeat; 
+   background-size: cover; 
+   margin:4px 4px; 
+}
+/* 1. תן מכנה משותף לכל הקטגוריות – מיכל אחד גדול */
+#categories-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* תמיד 3 עמודות */
+    gap: 20px 15px;                           /* מרווח אחיד בין הפריטים */
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 2. כל פריט קטגוריה */
+.category-item {
+    width: 100%;           /* חשוב – לוקח את כל הרוחב של התא */
+    aspect-ratio: 1 / 1;   /* אפשרי – שומר יחס ריבועי יפה */
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.category-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 3. הכותרת שמונחת מעל התמונה */
+.categoryTitle {
+    position: absolute;
+    bottom: 20px;
+    left: 50px;
+    /* היה מודגש: */
+      padding: 8px 16px; 
+    border-radius: 8px;
+    font-weight: 600; 
+     pointer-events: none;
+    font-size: 20px;
+    transition: all 0.45s ease; /* אנימציה עדינה */
+}
+.category-item img:hover{
+    filter: brightness(80%);
+}
+
+ .category a:hover{
+    background-color: aqua;
+    
+  }
+  /* לא היה */
+  .category-item:hover .categoryTitle {
+     padding: 13px 20px;     
+    transform: translateY(-2px); 
+}
+
+.categoryTitle {
+    color:#81B389;
+    content: "";
+    text-align: center;
+    position: absolute;
+    height: 20px;;                             
+    background: white;    
+     border-radius: 99px;              
+     padding: 10px 30px 15px 30px;
+}
+ 
+
+/* המיכל הראשי של התמונות נמתחלפות */
+.slideshow {
+    width: 100%;
+    max-width: 1200px;
+    height: 580px;                     /* גובה קבוע ונוח – תוכלי לשנות ל-550 או 600 */
+    margin: 0 auto 120px auto;         /* ← רווח גדול מתחתיו כדי ששום דבר לא יעלם */
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    /* box-shadow: 0 20px 50px rgba(0,0,0,0.35); */
+    /* אופציה א: */
+    /* background: rgba(203, 185, 165, 0.3); */
+/* אופציה ב: */
+    background: #EFEAE4;
+    /* אופציה ג: */
+    /* background: #000;      */
+    /*   הרקע השחור היפה בצדדים */
+
+}
+
+.slides {
+    display: flex;
+    width: 1300%;                      /* 13 תמונות */
+    height: 100%;
+    animation: change 65s infinite ease-in-out;   /* חוזרים ל-linear – אבל עם טריק שמונע קפיצה */
+    /* linear */
+}
+
+.slides img {
+    width: 7.6923076923%;              /* 100% ÷ 13 */
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+@keyframes change {
+    /* תמונה 1 */
+    0%   { transform: translateX(0%); }
+    5%   { transform: translateX(0%); }
+
+    /* תמונה 2 */
+    10%  { transform: translateX(-7.692307%); }
+    15%  { transform: translateX(-7.692307%); }
+
+    /* תמונה 3 */
+    20%  { transform: translateX(-15.384614%); }
+    25%  { transform: translateX(-15.384614%); }
+
+    /* תמונה 4 */
+    30%  { transform: translateX(-23.076921%); }
+    35%  { transform: translateX(-23.076921%); }
+
+    /* תמונה 5 */
+    40%  { transform: translateX(-30.769228%); }
+    45%  { transform: translateX(-30.769228%); }
+
+    /* תמונה 6 */
+    50%  { transform: translateX(-38.461535%); }
+    55%  { transform: translateX(-38.461535%); }
+
+    /* תמונה 7 */
+    60%  { transform: translateX(-46.153842%); }
+    65%  { transform: translateX(-46.153842%); }
+
+    /* תמונה 8 */
+    70%  { transform: translateX(-53.846149%); }
+    75%  { transform: translateX(-53.846149%); }
+
+    /* תמונה 9 */
+    80%  { transform: translateX(-61.538456%); }
+    85%  { transform: translateX(-61.538456%); }
+
+    /* תמונה 10 */
+    90%  { transform: translateX(-69.230763%); }
+    92%  { transform: translateX(-69.230763%); }
+
+    /* תמונה 11 */
+    94%  { transform: translateX(-76.92307%); }
+    96%  { transform: translateX(-76.92307%); }
+
+    /* תמונה 12 */
+    98%  { transform: translateX(-84.615377%); }
+    99%  { transform: translateX(-84.615377%); }
+
+    /* תמונה 13 – האחרונה */
+    100% { transform: translateX(-92.307684%); }
+}
+
+
+/* נקודות למטה – כל נקודה נדלקת כל 5 שניות */
+.dots {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin: 0 7px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+}
+
+.dot:nth-child(1)  { animation: active 65s infinite; }
+.dot:nth-child(2)  { animation: active 65s infinite 5s; }
+.dot:nth-child(3)  { animation: active 65s infinite 10s; }
+.dot:nth-child(4)  { animation: active 65s infinite 15s; }
+.dot:nth-child(5)  { animation: active 65s infinite 20s; }
+.dot:nth-child(6)  { animation: active 65s infinite 25s; }
+.dot:nth-child(7)  { animation: active 65s infinite 30s; }
+.dot:nth-child(8)  { animation: active 65s infinite 35s; }
+.dot:nth-child(9)  { animation: active 65s infinite 40s; }
+.dot:nth-child(10) { animation: active 65s infinite 45s; }
+.dot:nth-child(11) { animation: active 65s infinite 50s; }
+.dot:nth-child(12) { animation: active 65s infinite 55s; }
+.dot:nth-child(13) { animation: active 65s infinite 60s; }
+
+@keyframes active {
+    0%   { background: rgba(255,255,255,0.4); transform: scale(1); }
+    3%   { background: white;                 transform: scale(1.5); }
+    7.7% { background: white;                 transform: scale(1.5); }
+    11%  { background: rgba(255,255,255,0.4); transform: scale(1); }
+    100% { background: rgba(255,255,255,0.4); transform: scale(1); }
+}
+
+/* הכפתור הירוק הקטן – בדיוק כמו הכחול בעברית */
+ .hero-section {
+    text-align: center;
+   flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* הכפתור הירוק הקטן – בדיוק כמו הכחול בעברית */
+.all-products {
+    display: inline-block;
+    padding: 12px 38px;               /* גודל קטן ומדויק */
+    font-size: 18px;
+    font-weight: bold;
+    color: #81B389;
+    background: transparent;
+    border: 2px solid #81B389;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.all-products:hover {
+    background: #81B389;
+    color: white;
+}
+
+
+/* --- Form Fieldset & Legend Styles --- */
+fieldset {
+    border: none;
+    margin-bottom: 25px;
+    padding: 15px 0px; 
+    border-radius: 0;
+}
+.order-container{
+    background-color: #EFEAE4;
+}
+legend {
+    font-weight: bold;
+    color: #81B389; /* חום-אדמדם */
+    padding: 0 10px;
+    font-size: 1.5em;
+}
+
+label {
+    font-size: large;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #81B389;
+}
+
+/* --- Input Fields Styles --- */
+input[type='text'],
+input[type='tel'],
+input[type='email'],
+textarea,
+select { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box; 
+    height: 50px; 
+    background-color: #ffffff;
+    border-radius: 8px; 
+    font-size: 1em;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+    padding: 15px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none; 
+    border-color: #81B389; 
+    box-shadow: 0 0 5px #81B389(163, 123, 123, 0.5); 
+}
+
+/* --- פריסה עבור שני שדות בכל שורה--- */
+.payment-group-row {
+    display: flex;
+    gap: 20px; 
+    margin-bottom: 10px;
+}
+
+.payment-group-row .payment-field {
+    flex-grow: 1;
+    width: 100%; 
+}
+
+/* קיבוץ מיוחד לחודש/שנה של תפוגה */
+.expiry-group {
+    display: flex;
+    gap: 10px;
+}
+.expiry-group input {
+    width: 50%; /* Overrides the 100% from input[type='text'] */
+}
+
+/* --- כפתור שלח --- */
+input[type='submit'] {
+    background-color:   #81B389; 
+    color: #EFEAE4;
+    padding: 15px 20px; 
+     border: 2.5px solid #81B389;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.3em;
+    width: 100%;
+    margin-top: 25px; 
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+/* כפתור איפוס */
+input[type='reset']{
+  font-weight: bold;
+padding: 10px 20px;
+border: 2.3px solid #81B389;
+ border-radius: 50px;
+ cursor: pointer;
+ font-size: 18px;
+ transition: all 0.4s ease;
+ background-color:#EFEAE4 ; 
+    color: #81B389;
+}
+
+input[type='reset']:hover {
+    border-color: #81B389;
+    background-color: #81B389; 
+    color: #EFEAE4;
+}
+
+input[type='submit']:hover {
+    background-color: #EFEAE4; 
+    color: #81B389;
+}
+
+/* תיבת הcheckbox */
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;        /* מרווח בין התיבה לטקסט */
+    margin: 15px 0;   /* אופציונלי - מרווח מלמעלה ולמטה */
+}
+/* עיצוב אייקונים */
+/* עיצוב כללי לבלוק של פרטי יצירת קשר */
+.contact-details {
+    /* direction: rtl;                חשוב לעברית */
+    font-family: "Assistant", Arial, sans-serif;  /* או כל פונט עברי שיש לך */
+    margin-top: 20px;
+}
+
+/* כל שורה בודדת (טלפון, כתובת, וואטסאפ וכו') */
+.contact-item {
+    margin-bottom: 12px;           /* מרווח בין השורות */
+    color: #81B389;                
+    font-size: 16px;
+    display: flex;
+    align-items: center;           /* מיישר את האייקון והטקסט אנכית */
+    gap: 12px;                     /* מרווח בין האייקון לטקסט */
+}
+
+/* עיצוב האייקונים עצמם */
+.contact-item i {
+    font-size: 30px;               /* גודל האייקון */
+    color: #81B389;                /* צבע האייקון – כאן ורוד-אדמדם יפה */
+    width: 28px;                   /* רוחב קבוע כדי שכל האייקונים יהיו מיושרים */
+    text-align: center;
+}
+
+/* אם אתה רוצה צבע שונה לכל אייקון – אפשר ככה: */
+.contact-item .fa-phone      { color: #81B389; }   /* טורקיז */
+.contact-item .fa-envelope   { color: #81B389; }   /* צהוב */
+.contact-item .fa-whatsapp   { color: #81B389; }   /* ירוק וואטסאפ */
+.contact-item .fa-location-dot { color: #81B389; } /* אדום-ורוד */
+/* .contact-item .fa-instagram  { color: #e4405f; }
+.contact-item .fa-facebook   { color: #1877f2; } */
+
+/* אפקט כשהעכבר עובר מעל השורה */
+.contact-item:hover {
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+/* התמונה והכיתוב בצד */
+.about-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.about-text {
+    flex: 1;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #81B389;
+}
+
+.about-text h1 {
+    font-size: 46px;
+    color: #81B389;
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+.about-image {
+    flex-shrink: 0;
+}
+
+.about-image img {
+    width: 380px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* רספונסיבי – התמונה יורדת למטה במסכים קטנים */
+@media (max-width: 900px) {
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-image img {
+        width: 90%;
+        max-width: 420px;
+    }
+}
+
+ /* מחיר במבצע */
+.price-line {
+    font-size: 1.17em !important;     
+    font-weight: bold;
+    color: #81B389;                 
+     margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;  
+        unicode-bidi: isolate;        
+}
+
+.price-line del {
+    color: #81B389;
+    font-weight: normal;
+}
+/* רספונסיביות */
+@media (max-width: 900px) {
+    .container {
+        flex-wrap: wrap;
+    }
+    .prod {
+        width: 30vh;
+    }
+}
+@media (max-width: 768px) {
+    header {
+        flex-direction: wrap;
+        padding: 35px 20px;
+    }
+.dropdown-menu{
+     padding: 25px 25px;
+     font-size: smaller;
+}
+    .categories-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-details {
+        flex-direction: wrap;
+        gap: 10px;
+    }
+}
+@media (max-width: 500px) {
+    .container {
+        flex-wrap: wrap;
+    }
+    .prod {
+        width: 100vw;
+    }
+}
+
+  
+  
